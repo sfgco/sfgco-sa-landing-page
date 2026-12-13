@@ -1,54 +1,28 @@
-import { Link } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import { Button, Container, Divider, Logo, SkipLink } from '../components'
+import { Footer, Header } from '../sections'
+import { useLanguage } from '../i18n'
 
-/** 404 page shown for any unmatched route. */
-export default function NotFound() {
-  const { t } = useTranslation();
-
+export function NotFound() {
+  const { t, path } = useLanguage()
   return (
-    <section
-      style={{
-        minHeight: '100vh',
-        background: 'linear-gradient(145deg, #060f08 0%, #0a2a16 40%, #0e633d 100%)',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        textAlign: 'center',
-        padding: '48px',
-        position: 'relative',
-        overflow: 'hidden',
-      }}
-    >
-      <div style={{ position:'absolute', top:-80, right:-80, width:400, height:400, borderRadius:'50%', background:'radial-gradient(circle, rgba(200,168,75,0.08), transparent 65%)', pointerEvents:'none' }} />
-
-      <div style={{ fontFamily:"'Playfair Display', serif", fontSize:120, fontWeight:800, color:'rgba(200,168,75,0.15)', lineHeight:1, marginBottom:8, userSelect:'none' }}>
-        404
-      </div>
-      <h1 style={{ fontFamily:"'Playfair Display', serif", fontSize:40, fontWeight:800, color:'#fff', marginBottom:16, letterSpacing:-0.5 }}>
-        {t('pages.notFound.title')}
-      </h1>
-      <p style={{ fontSize:17, color:'rgba(239,230,216,0.6)', marginBottom:44, maxWidth:400 }}>
-        {t('pages.notFound.subtitle')}
-      </p>
-      <Link
-        to="/"
-        style={{
-          background: '#c8a84b',
-          color: '#0a1f14',
-          padding: '14px 36px',
-          borderRadius: 50,
-          fontWeight: 700,
-          fontSize: 14,
-          letterSpacing: 0.5,
-          transition: 'all 0.3s',
-          boxShadow: '0 8px 32px rgba(200,168,75,0.35)',
-        }}
-        onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.transform='translateY(-2px)'; (e.currentTarget as HTMLAnchorElement).style.boxShadow='0 16px 48px rgba(200,168,75,0.5)'; }}
-        onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.transform='translateY(0)'; (e.currentTarget as HTMLAnchorElement).style.boxShadow='0 8px 32px rgba(200,168,75,0.35)'; }}
-      >
-        {t('pages.notFound.backBtn')}
-      </Link>
-    </section>
-  );
+    <>
+      <SkipLink />
+      <Header />
+      <main id="main" className="flex min-h-[60vh] items-center py-24">
+        <Container>
+          <Logo variant="mark" size={56} className="-ms-3.5" />
+          <p className="mt-8 font-latin text-sm font-bold tracking-[0.2em] text-deep">
+            {t.notFound.code}
+          </p>
+          <h1 className="mt-3 text-4xl sm:text-5xl">{t.notFound.title}</h1>
+          <Divider className="mt-8 max-w-xs" />
+          <p className="mt-8 max-w-xl text-lg text-slate">{t.notFound.text}</p>
+          <Button to={path()} className="mt-10" size="lg">
+            {t.notFound.back}
+          </Button>
+        </Container>
+      </main>
+      <Footer />
+    </>
+  )
 }

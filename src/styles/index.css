@@ -1,0 +1,117 @@
+/* Self-hosted fonts (fontsource ships font-display: swap) */
+@import '@fontsource/space-grotesk/latin-500.css';
+@import '@fontsource/space-grotesk/latin-700.css';
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
+@import '@fontsource/ibm-plex-sans-arabic/latin-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/latin-500.css';
+@import '@fontsource/ibm-plex-sans-arabic/latin-700.css';
+
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ */
+/* Brand tokens — see BRAND.md. These are the only brand colours.      */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-*: initial;
+  --color-navy: #0b1f3a; /* Gulf Navy    — headings, dark sections, footer, mark background */
+  --color-signal: #0fa3b1; /* Signal Teal  — lines, nodes, accents, focus ring, CTAs on dark */
+  --color-deep: #0a6e78; /* Deep Teal    — ALL teal text on light backgrounds */
+  --color-sand: #f3f0e8; /* Dhahran Sand — soft section backgrounds, cards */
+  --color-slate: #5b6573; /* Slate        — secondary text, captions, borders */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Font stacks. --ff-* switch by <html lang>, see below. */
+  --font-sans: var(--ff-body);
+  --font-heading: var(--ff-heading);
+  --font-latin: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-mark: 22%;
+
+  --ease-brand: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root {
+  --ff-body: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ff-heading: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  color-scheme: light;
+}
+
+:root:lang(ar) {
+  --ff-body: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  --ff-heading: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-white font-sans text-navy antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading font-bold tracking-tight text-navy;
+    text-wrap: balance;
+  }
+
+  :lang(ar) h1,
+  :lang(ar) h2,
+  :lang(ar) h3,
+  :lang(ar) h4 {
+    letter-spacing: 0;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Visible Signal Teal focus ring on every focusable element */
+  :focus-visible {
+    outline: 3px solid var(--color-signal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-navy);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Latin pieces inside Arabic pages (wordmark, numbers) keep Space Grotesk */
+  .font-latin {
+    font-family: var(--font-latin);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}

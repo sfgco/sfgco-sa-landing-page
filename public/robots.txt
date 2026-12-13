@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: set the production origin
+Sitemap: https://tech.sfgco.sa/sitemap.xml
